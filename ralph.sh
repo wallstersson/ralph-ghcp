@@ -95,7 +95,7 @@ for i in $(seq 1 $MAX_ITERATIONS); do
     OUTPUT=$(claude --dangerously-skip-permissions --print < "$SCRIPT_DIR/CLAUDE.md" 2>&1 | tee /dev/stderr) || true
   else
     # GitHub Copilot CLI: use --allow-all-tools for autonomous operation, --allow-all-paths/urls to skip permission prompts
-    OUTPUT=$(copilot --prompt "$(cat "$SCRIPT_DIR/COPILOT.md")" --allow-all-tools --allow-all-paths --allow-all-urls 2>&1 | tee /dev/stderr) || true
+    OUTPUT=$(copilot --prompt "$(cat "$SCRIPT_DIR/COPILOT.md")" --allow-all-tools --allow-all-paths --allow-all-urls --no-ask-user 2>&1 | tee /dev/stderr) || true
   fi
   
   # Check for completion signal
