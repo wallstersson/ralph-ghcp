@@ -34,14 +34,14 @@ cp /path/to/ralph/prompt.md scripts/ralph/prompt.md    # For Amp
 # OR
 cp /path/to/ralph/CLAUDE.md scripts/ralph/CLAUDE.md    # For Claude Code
 # OR
-cp /path/to/ralph/COPILOT.md scripts/ralph/COPILOT.md    # For Claude Code
+cp /path/to/ralph/COPILOT.md scripts/ralph/COPILOT.md    # For GitHub Copilot
 
 chmod +x scripts/ralph/ralph.sh
 ```
 
 ### Option 2: Install skills globally
 
-Copy the skills to your Amp or Claude config for use across all projects:
+Copy the skills to your Amp, Claude, GitHub Copilot config for use across all projects:
 
 For AMP
 ```bash
@@ -55,7 +55,12 @@ cp -r skills/prd ~/.claude/skills/
 cp -r skills/ralph ~/.claude/skills/
 ```
 
-# TODO: For GitHub Copilot CLI
+For GitHub Copilot CLI
+```bash
+cp -r skills/prd ~/.copilot/skills/
+cp -r skills/ralph ~/.copilot/skills/
+```
+For GitHub Copilot in VS code
 ```bash
 cp -r skills/prd ~/.copilot/skills/
 cp -r skills/ralph ~/.copilot/skills/
@@ -104,7 +109,7 @@ This creates `prd.json` with user stories structured for autonomous execution.
 # Using Claude Code
 ./scripts/ralph/ralph.sh --tool claude [max_iterations]
 
-# Run Ralph with GitHub Copilot CLI
+# Run Ralph with GitHub Copilot
 ./scripts/ralph/ralph.sh --tool copilot [max_iterations]
 ```
 
@@ -130,7 +135,7 @@ Before using `--tool copilot`, complete this one-time setup:
 The model preference is saved in `~/.copilot/config.json`.
 
 
-Default is 10 iterations. Use `--tool amp` or `--tool claude` to select your AI coding tool.
+Default is 10 iterations. Use `--tool amp` or `--tool claude` or `--tool copilot` to select your AI coding tool.
 
 Ralph will:
 1. Create a feature branch (from PRD `branchName`)
@@ -146,9 +151,10 @@ Ralph will:
 
 | File | Purpose |
 |------|---------|
-| `ralph.sh` | The bash loop that spawns fresh AI instances (supports `--tool amp` or `--tool claude`) |
+| `ralph.sh` | The bash loop that spawns fresh AI instances (supports `--tool amp` or `--tool claude` or `--tool copilot`) |
 | `prompt.md` | Prompt template for Amp |
 | `CLAUDE.md` | Prompt template for Claude Code |
+| `COPILOT.md` | Prompt template for GitHub Copilot |
 | `prd.json` | User stories with `passes` status (the task list) |
 | `prd.json.example` | Example PRD format for reference |
 | `progress.txt` | Append-only learnings for future iterations |
@@ -174,7 +180,7 @@ npm run dev
 
 ### Each Iteration = Fresh Context
 
-Each iteration spawns a **new AI instance** (Amp or Claude Code) with clean context. The only memory between iterations is:
+Each iteration spawns a **new AI instance** (Amp, Claude Code or GitHub Copilot) with clean context. The only memory between iterations is:
 - Git history (commits from previous iterations)
 - `progress.txt` (learnings and context)
 - `prd.json` (which stories are done)
@@ -235,7 +241,7 @@ git log --oneline -10
 
 ## Customizing the Prompt
 
-After copying `prompt.md` (for Amp) or `CLAUDE.md` (for Claude Code) to your project, customize it for your project:
+After copying `prompt.md` (for Amp), `CLAUDE.md` (for Claude Code) or `COPILOT.md` (for GitHub Copilot) to your project, customize it for your project:
 - Add project-specific quality check commands
 - Include codebase conventions
 - Add common gotchas for your stack
